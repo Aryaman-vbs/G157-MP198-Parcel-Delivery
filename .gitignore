@@ -1,0 +1,13 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Processed / temporary data
+data/processed/
+
+# MLflow artifact folders (mlflow.db MUST be committed)
+mlruns/
+mlartifacts/

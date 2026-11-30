@@ -1,0 +1,42 @@
+data:
+  train_raw: data/raw/train.csv
+  later_raw: data/raw/later.csv
+  holdout_features: data/raw/holdout_features.csv
+  train_clean: data/processed/train_clean.csv
+  predictions_out: predictions/holdout_predictions.csv
+  findings_path: reports/findings.yaml
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: mp198-delivery-days
+  registered_model_name: mp198-parcel-regressor
+
+model:
+  model_path: models/model.joblib
+  random_state: 42
+  test_size: 0.2
+  target: delivery_days
+  features:
+    - distance_km
+    - weight_kg
+    - hub_backlog
+    - pin_code_tier
+    - declared_value_rs
+    - transfers
+    - service
+    - destination
+  numeric_features:
+    - distance_km
+    - weight_kg
+    - hub_backlog
+    - pin_code_tier
+    - declared_value_rs
+    - transfers
+  categorical_features:
+    - service
+    - destination
+
+monitoring:
+  psi_bins: 10
+  retrain_train_frac: 0.7
+  promotion_min_improvement: 0.10

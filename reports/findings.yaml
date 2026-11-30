@@ -1,0 +1,62 @@
+# MP198 findings --- fill in every value, keep every key.
+# The marking tool reads this file. Write null only where the comment says so.
+# Use the exact column names and group values from your data files.
+
+group_id: "G157"          # your group id, e.g. "G042"
+problem_id: "MP198"
+
+data_issues:
+  # For each of the 7 kinds: present: true or false.
+  # If present is false, leave the other values as null.
+  leaking_column:
+    present: true
+    column: "days_from_tracking_page"   # the column that must not be used as a feature
+  unit_mixup:
+    present: true
+    column: "distance_km"               # the column recorded in a different unit
+    group_value: "Rural"                # the value of destination whose rows are affected
+    factor: 1000                        # wrong value = right value x factor
+  sentinel_value:
+    present: true
+    column: "pin_code_tier"
+    value: -1                           # the special number typed instead of a blank
+    count: 59                           # how many rows have it
+  duplicate_rows:
+    present: false
+    count: null                         # number of EXTRA copies (rows you would delete)
+  stuck_sensor:
+    present: false
+    column: null
+    start_date: null                    # first date with the stuck value, YYYY-MM-DD
+    end_date: null                      # last date with the stuck value, YYYY-MM-DD
+  target_typos:
+    present: false
+    count: null                         # rows whose target was typed 10 times too big
+  spelling_variants:
+    present: false
+    column: null
+    true_levels: null                   # how many real categories there are after cleaning
+
+tracking:
+  experiment_name: "mp198-delivery-days"
+  best_run_id: "5de977ff22974de3b2d9eefa31e6276f"   # the MLflow run id of your v1 model
+  registered_model_name: "mp198-parcel-regressor"
+  champion_version: 2
+
+monitoring:
+  psi:                                  # cleaned train.csv vs later.csv, 10 bins
+    distance_km: 0.0548
+    weight_kg: 4.3429
+    hub_backlog: 0.0369
+    pin_code_tier: 0.0011
+    declared_value_rs: 0.0477
+    transfers: 0.0126
+  most_drifted_feature: "weight_kg"
+  mae_by_group:                         # v1 on later.csv, per value of destination
+    'Metro': 3.098
+    'Tier-2': 0.4984
+    'Rural': 0.6799
+  worst_served_group: "Metro"
+  mae_v1_on_check: 1.8401               # v1 on the last 30% of later.csv (by date)
+  mae_v2_on_check: 1.215                # v2 on the same rows
+  decision: "promote"                   # promote or keep
